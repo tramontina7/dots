@@ -1,0 +1,20 @@
+# 1. Ignorar absolutamente todo el contenido de .config
+/*
+
+# 2. Exceptuar el propio archivo .gitignore para que guarde tus reglas
+!.gitignore
+
+# 3. Pon una línea por cada directorio que SÍ quieres subir (terminada en /)
+!kitty/
+!opencode/
+!dconf/
+!fastfetch/
+!fish/
+!hypr/
+!networkmanager-dmenu/
+!systemd/
+!waybar/
+!wlogout/
+!wofi/
+!yay/
+

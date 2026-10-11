@@ -1,0 +1,195 @@
+* {
+    font-family: "JetBrainsMono Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 12px;
+    margin:0;
+    padding:0;
+    border: none;
+}
+
+#waybar {
+    background:transparent; 
+}
+
+#workspaces,
+#workspaces button{
+    all: unset;
+}
+
+#workspaces > button:hover {
+    color:#333;
+    background-color: rgba(240, 240, 240, 0.8);
+    border-radius: 6px;
+}
+
+#workspaces > button { 
+    padding: 0.25rem 19px; 
+}
+#workspaces > button:first-child {
+    padding-left: 14px;
+}
+#workspaces > button:last-child {
+    padding-right: 14px;
+}
+
+#custom-power, #clock, #hardware, #utils, #custom-icon, #workspaces{
+    padding: 0.25rem 11px;
+    padding-left: 11px;
+    margin: 2px 2px 0 2px;
+    padding-right: 14px;
+    color: rgba(240, 240, 240, 0.8);
+    background-color: rgba(10, 10, 10, 0.9);
+    border-radius: 8px;
+}
+
+#custom-icon {
+    font-size: 22px;
+    padding-right: 14px;
+    color: rgba(240, 240, 240, 0.8);
+}
+
+#media {
+    color: rgba(240, 240, 240, 0.8);
+    margin-top: 2px;
+    padding: 4px 14px;
+    background-color: rgba(10, 10, 10, 0.75);
+    border-radius: 8px;
+}
+
+#clock {
+    font-weight: 800;
+    font-size: 15px;
+    padding-right: 10px;
+}
+
+#hardware {
+    background-color: rgba(240, 240, 240, 0.8);
+    color: rgba(10, 10, 10, 0.9);
+    font-size: 12px;
+    padding: 0.25rem 12px;
+}
+
+#utils {
+    padding-left: 9px;
+}
+
+#network, #bluetooth, #pulseaudio, #custom-sysinfo {
+    padding: 0.25rem 12px;
+}
+
+
+#custom-spotify {
+    font-size: 20px;
+    color: rgba(0, 204, 32, 0.8);
+}
+
+#custom-media {
+    font-size: 14px;
+    /* animation-name: music;
+    animation-duration: 3s;
+    animation-iteration-count: infinite; */
+}
+
+#custom-prev, #custom-play, #custom-next{
+    font-size: 14px;
+    padding: 0.25rem 12px;
+}
+
+/* Iconos: mas grandes que el texto (11px por defecto) */
+#custom-power,
+#network,
+#bluetooth,
+#pulseaudio,
+#custom-sysinfo,
+#battery {
+    font-size: 14px;
+}
+
+/* =========================================
+   POMODORO
+   ========================================= */
+
+#custom-pomodoro {
+    padding: 0.25rem 14px;
+    margin: 2px 2px 0 2px;
+
+    color: rgba(240, 240, 240, 0.8);
+    background-color: rgba(10, 10, 10, 0.9);
+
+    border-radius: 8px;
+
+    font-family: "JetBrainsMono Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+
+    transition:
+        color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+
+/* =========================================
+   POMODORO ACTIVO
+   ========================================= */
+
+/* Trabajo activo */
+#custom-pomodoro.work-running {
+    color: #ffffff;
+    background-color: #c92a2a;
+}
+
+/* Descanso activo */
+#custom-pomodoro.break-running {
+    color: #ffffff;
+    background-color: #2b8a3e;
+}
+
+
+/* =========================================
+   PAUSADO
+   ========================================= */
+
+#custom-pomodoro.work-paused,
+#custom-pomodoro.break-paused {
+    color: rgba(240, 240, 240, 0.8);
+    background-color: rgba(10, 10, 10, 0.9);
+}
+
+
+/* =========================================
+   DETENIDO
+   ========================================= */
+
+#custom-pomodoro.work-stopped,
+#custom-pomodoro.break-stopped {
+    color: #f1f1f1;
+    background-color: rgba(10, 10, 10, 0.9);
+}
+
+
+/* =========================================
+   HOVER
+   ========================================= */
+
+#custom-pomodoro:hover {
+    color: #ffffff;
+    background-color: rgba(10, 10, 10, 0.9);
+}
+
+
+/* =========================================
+   TOOLTIP
+   ========================================= */
+
+/* Waybar registra su CSS a nivel de screen (add_provider_for_screen), asi que
+   estos selectores tambien alcanzan a las ventanas de tooltip de GTK.
+   El label del tooltip hereda el font-size global de 11px de la regla `*`,
+   por eso se ve chico: hay que sobreescribirlo explicitamente. */
+tooltip label {
+    font-size: 14px;
+}
+
+/* El padding real del tooltip son los margenes de su box interno (6px por
+   default en gtktooltipwindow.ui), no `padding` sobre el nodo tooltip. */
+tooltip box {
+    margin: 10px;
+}

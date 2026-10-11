@@ -1,0 +1,8 @@
+width=650
+height=400
+location=center
+show=drun
+prompt=Buscar
+filter_rate=100
+mode=drun
+term=kitty

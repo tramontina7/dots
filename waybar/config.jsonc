@@ -1,0 +1,168 @@
+{
+    "layer": "top",
+    "position": "top",
+    "margin-left": 2,
+    "margin-right": 2,
+    "spacing": 0,
+    "reload_style_on_change":true,
+
+    "modules-left": [
+        "custom/icon",
+	    "hyprland/workspaces"
+    ],
+
+    // "modules-center": ["group/media"],
+
+    "modules-right": [
+	"custom/pomodoro",
+	"group/utils",
+        "group/hardware",
+        "clock",
+        "custom/power"
+    ],
+
+    "group/utils": {
+        "orientation": "horizontal",
+        "format":"{icon}",
+        "modules": ["network","bluetooth","pulseaudio"]
+    },
+
+    "group/hardware": {
+        "orientation": "horizontal",
+        "format":"{icon}",
+        "modules": ["battery"] // ["battery","cpu" , "memory", "temperature"]
+    },
+    "group/media": {
+        "orientation": "horizontal",
+        "modules": ["custom/spotify","custom/media","custom/prev","custom/play","custom/next"]
+    },
+    
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "on-click": "activate",
+        "format-icons": {
+            "active": "",
+            "default": ""
+        },
+        "persistent-workspaces": {
+            "1": [], 
+            "2": [], 
+            "3": [], 
+            "4": [], 
+            "5": [] 
+        }
+    },
+    "custom/pomodoro": {
+        "exec": "~/.config/waybar/scripts/pomodoro.sh",
+        "interval": 1,
+        "return-type": "json",
+        "on-click": "~/.config/waybar/scripts/pomodoro.sh toggle",
+        "on-click-right": "~/.config/waybar/scripts/pomodoro.sh reset",
+        "on-click-middle": "~/.config/waybar/scripts/pomodoro.sh skip",
+        "format": "{}",
+	"tooltip": false
+    },
+
+    "custom/sysinfo": {
+        "format": "",
+        "on-click": "~/.config/waybar/scripts/hwmenu.sh popup",
+        "tooltip": false
+    },
+
+    "custom/icon": {
+        "format": "󰣇",
+        "on-click": "hyprctl dispatch exec kitty",
+        "tooltip": false
+    },
+    "custom/spotify": {
+        "format": " ",
+        "on-click": "hyprctl dispatch workspace 4 && spotify",
+        "tooltip": false
+    },
+
+    "custom/media": {
+        "format": "{text}",
+        "return-type": "json",
+        "min-length": 30,
+        "max-length": 40,
+        "escape": true,
+        "exec": "playerctl -a metadata --format '{\"text\": \"{{title}} - {{artist}}\", \"class\": \"{{status}}\"}' --follow",
+        "on-click":"hyprctl dispatch workspace 4"
+    },
+
+    "custom/prev": {
+        "format": "󰒮",
+        "on-click": "playerctl previous",
+        "tooltip": false
+    },
+
+    "custom/play": {
+        "format": "󰐊", 
+        "on-click": "playerctl play-pause",
+        "tooltip": false
+    },
+
+    "custom/next": {
+        "format": "󰒭",
+        "on-click": "playerctl next",
+        "tooltip": false
+    },
+
+    "custom/power": {
+        "format": "",
+        "on-click": "wlogout -b 4",
+        "tooltip": false
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+	    "timezone": "America/Argentina/Buenos_Aires",
+	    "tooltip": false
+    },
+
+    "network": {
+        "format-wifi": " ",
+        "format-disconnected": "󰖪 ",
+        "tooltip-format": "{essid}&#10;IP: {ipaddr}&#10;{signalStrength}% ({signaldBm} dBm)",
+        "tooltip-format-disconnected": "Sin conexión",
+        "tooltip-format-ethernet": "{ifname}&#10;IP: {ipaddr}",
+        "tooltip-format-disabled": "WiFi bloqueado por rfkill",
+	    "on-click": "networkmanager_dmenu"
+    },
+
+    "cpu": { "format": "" },
+
+    "memory": { "format": " {percentage}%" },
+
+    "temperature": {
+        "critical-threshold": 80,
+        "format": " {temperatureC}°C",
+	    "tooltip": false
+    },
+
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-muted": "",
+        "format-icons": { "default": ["", ""] },
+        "on-click": "pavucontrol",
+	    "tooltip": false
+    },
+
+    "bluetooth": {
+    	"format": "",
+    	"format-connected": "" ,
+    	"format-connected-battery": "",
+    	"on-click": "blueman-manager",
+	"tooltip": false
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-icons": {
+            "default": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+            "charging": ["󰢟", "󰢜", "󰂆", "󰂇", "󰂈", "󰢝", "󰂉", "󰢞", "󰂊", "󰂋", "󰂅"]
+        }
+    }
+}

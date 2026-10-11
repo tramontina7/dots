@@ -1,0 +1,89 @@
+/* =========================================
+   WLOGOUT
+   Override de /etc/wlogout/style.css
+   Estructura real de la ventana (wlogout 1.2.2):
+     GtkWindow > GtkEventBox > GtkGrid > GtkButton (name = label)
+   ========================================= */
+
+window {
+    font-family: "FiraCode Nerd Font", monospace;
+    font-size: 13pt;
+    color: #cdd6f4;
+
+    /* Se ve debajo de la imagen, sirve de fallback si esta no carga */
+    background-color: rgba(17, 17, 27, 0.88);
+
+    /* everforest.jpg con blur gaussiano (sigma 4) y reescalada a 1920px.
+       GTK3 no soporta filter: blur() en CSS, hay que pre-generarla.
+       Regenerar con:
+       ffmpeg -i ~/Images/everforest.jpg -vf "scale=1920:-2,gblur=sigma=4" \
+              -q:v 4 ~/.config/wlogout/everforest-blur.jpg */
+    background-image: image(url("/home/rammah/.config/wlogout/everforest-blur.jpg"));
+    background-size: cover;
+    background-position: center;
+}
+
+/* Iconos sueltos: sin marco, sin fondo, separados solo por margen */
+button {
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+
+    min-width: 110px;
+    min-height: 110px;
+
+    /* GtkGrid NO colapsa margenes: el hueco real entre iconos es 2x este
+       valor, o sea 20px entre cada par. */
+    margin: 0 10px;
+}
+
+/* Solo iconos. Para ver el texto, sacar esta regla. */
+button label {
+    opacity: 0;
+}
+
+/* Resaltado SOLO al pasar el mouse */
+button:hover {
+    background-color: rgba(205, 214, 244, 0.12);
+    border-radius: 12px;
+}
+
+/* Al seleccionar/focar: sin tinte, sin sombra, sin outline.
+   Esto era lo que se veia como "sombra" al quedar el boton seleccionado.
+   Ojo: -gtk-outline-offset no existe como propiedad CSS en GTK3, y
+   box-shadow no acepta !important (error de parseo). */
+button:focus,
+button:active {
+    background-color: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+}
+
+/* Si esta enfocado Y el mouse esta encima, conserva el tinte del hover */
+button:focus:hover,
+button:active:hover {
+    background-color: rgba(205, 214, 244, 0.12);
+    border-radius: 12px;
+}
+
+/* Un solo logo por boton, sin variantes hover */
+#lock {
+    background-image: image(url("/home/rammah/.config/wlogout/icons/lock.png"));
+}
+
+#suspend {
+    background-image: image(url("/home/rammah/.config/wlogout/icons/sleep.png"));
+}
+
+#shutdown {
+    background-image: image(url("/home/rammah/.config/wlogout/icons/power.png"));
+}
+
+#reboot {
+    background-image: image(url("/home/rammah/.config/wlogout/icons/restart.png"));
+}

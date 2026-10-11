@@ -1,0 +1,60 @@
+/* Estilo del popup de hardware: simula que la waybar se extiende hacia abajo.
+   Se invoca con -s desde ~/.config/waybar/scripts/hwmenu.sh
+   (no se puede usar ~/.config/wofi/ porque ese directorio es de root). */
+
+window {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    background-color: rgba(10, 10, 10, 0.95);
+    font-family: "FiraCode Nerd Font", monospace;
+    font-size: 12px;
+}
+
+#outer-box {
+    margin: 0px;
+    padding: 6px 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#input {
+    border: none;
+    background-color: transparent;
+}
+
+#inner-box {
+    margin: 0px;
+    padding: 0px;
+    border: none;
+    background-color: transparent;
+}
+
+#scroll {
+    border: none;
+    background-color: transparent;
+}
+
+#entry {
+    margin: 0px;
+    padding: 3px 14px;
+    border-radius: 0px;
+}
+
+#entry:selected {
+    background-color: rgba(240, 240, 240, 0.10);
+}
+
+#text {
+    margin: 0px;
+    padding: 0px;
+    color: rgba(240, 240, 240, 0.85);
+}
+
+#text:selected {
+    color: #ffffff;
+    font-weight: bold;
+}

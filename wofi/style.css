@@ -1,0 +1,52 @@
+window {
+    margin: 0px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgb(20, 20, 20); /* El mismo de tu Waybar */
+    border-radius: 8px;
+    font-family: "Inter", "JetBrainsMono Nerd Font";
+    font-size: 14px;
+}
+
+#outer-box {
+    margin: 10px;
+    border: none;
+    background-color: transparent;
+}
+
+#input {
+    margin: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    background-color: rgb(30, 30, 30);
+    border-radius: 4px;
+    padding: 8px;
+}
+
+#input:focus {
+    border: 1px solid #ffffff; /* Brilla al escribir */
+}
+
+#inner-box {
+    margin: 5px;
+    border: none;
+    background-color: transparent;
+}
+
+#entry {
+    padding: 5px;
+    border-radius: 4px;
+}
+
+#entry:selected {
+    background-color: rgba(255, 255, 255, 0.1); /* Color de selección suave */
+}
+
+#text {
+    margin: 5px;
+    color: #e0e0e0;
+}
+
+#text:selected {
+    color: #ffffff;
+    font-weight: bold;
+}
